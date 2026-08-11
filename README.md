@@ -21,6 +21,11 @@ A sophisticated multi-agent AI customer service system demonstrating advanced so
 
 ### 🏗️ Architecture
 
+![Architecture Diagram](screenshots/architecture_diagram.png)
+
+> 📐 **[Edit this diagram →](screenshots/architecture.drawio)** Open in [app.diagrams.net](https://app.diagrams.net) to customize.
+
+
 ```mermaid
 graph TB
     subgraph Presentation["Presentation Layer 表现层"]
@@ -159,6 +164,11 @@ This project is licensed under the MIT License - see the [LICENSE](LICENSE) file
 - **热冷数据分离**：Redis热数据 + MySQL冷数据归档
 
 ### 🏗️ 系统架构
+
+![系统架构图](screenshots/architecture_diagram.png)
+
+> 📐 **[编辑此图 →](screenshots/architecture.drawio)** 在 [app.diagrams.net](https://app.diagrams.net) 中打开即可自定义编辑。
+
 
 ```mermaid
 graph TB
