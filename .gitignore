@@ -140,3 +140,7 @@ secrets.yaml
 output_terminal.txt
 demo_output.txt
 screenshot_temp.txt
+
+# Temporary build scripts
+update_readme.py
+update_arch.py
