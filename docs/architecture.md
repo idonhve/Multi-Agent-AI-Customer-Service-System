@@ -4,37 +4,44 @@
 
 ### System Architecture Overview
 
-The Multi-Agent AI Customer Service System follows a **layered architecture pattern** with clear separation of concerns:
+```mermaid
+graph TB
+    subgraph Presentation["Presentation Layer 表现层"]
+        UI["User Interface / API Gateway"]
+    end
+    subgraph Routing["Routing Layer 路由层"]
+        RA["RoutingAgent 路由智能体"]
+        I1["Intent Recognition 意图识别"]
+        I2["Request Dispatcher 请求分发"]
+        I3["Load Balancer 负载均衡"]
+    end
+    subgraph Business["Business Agent Layer 业务智能体层"]
+        REC["RecommendationAgent 推荐"]
+        CON["ConsultationAgent 咨询"]
+        PUR["PurchaseAgent 购买"]
+        ASYNC["AsyncGenerationAgent 生成"]
+    end
+    subgraph Infrastructure["Infrastructure Layer 基础设施层"]
+        LLM["LLMService 大模型"]
+        ES["VectorSearchService ES检索"]
+        REDIS["RedisService 热缓存"]
+        MYSQL["MySQLService 冷归档"]
+        MQ["MessageQueueService 消息队列"]
+    end
+    UI --> RA
+    RA --> I1 & I2 & I3
+    I2 --> REC & CON & PUR & ASYNC
+    REC --> ES & REDIS
+    CON --> LLM
+    PUR --> REDIS & MYSQL
+    ASYNC --> MQ & REDIS
+    REDIS <--> MYSQL
+    style Presentation fill:#e1f5fe,stroke:#01579b,stroke-width:2px
+    style Routing fill:#fff3e0,stroke:#e65100,stroke-width:2px
+    style Business fill:#e8f5e9,stroke:#1b5e20,stroke-width:2px
+    style Infrastructure fill:#fce4ec,stroke:#880e4f,stroke-width:2px
+```
 
-`
-┌─────────────────────────────────────────────────────────┐
-│                   Presentation Layer                     │
-│                  (User Interface)                        │
-└────────────────────┬────────────────────────────────────┘
-                     │
-┌────────────────────▼────────────────────────────────────┐
-│                   Routing Layer                          │
-│              (RoutingAgent)                              │
-│         • Intent Recognition                             │
-│         • Request Dispatching                            │
-│         • Load Balancing                                 │
-└─────┬───────────┬────────────┬──────────────┬───────────┘
-      │           │            │              │
-┌─────▼─────┐ ┌──▼─────┐  ┌───▼──────┐  ┌───▼──────────┐
-│Recommend  │ │Consult │  │Purchase  │  │AsyncGeneration│
-│Agent      │ │Agent   │  │Agent     │  │Agent          │
-└─────┬─────┘ └──┬─────┘  └───┬──────┘  └───┬──────────┘
-      │          │            │              │
-└─────┬──────────┴────────────┴──────────────┘
-      │
-┌─────▼──────────────────────────────────────────────────┐
-│               Infrastructure Layer                      │
-│  ┌────────┬────────┬────────┬────────┬────────────┐   │
-│  │  LLM   │   ES   │ Redis  │ MySQL  │ RabbitMQ   │   │
-│  │ Service│ Search │ Cache  │ Archive│ Queue      │   │
-│  └────────┴────────┴────────┴────────┴────────────┘   │
-└────────────────────────────────────────────────────────┘
-`
 
 ### Design Patterns
 
@@ -104,43 +111,63 @@ class RoutingAgent(AbstractAgent):
 
 ### Data Flow Architecture
 
-`
-User Request → RoutingAgent → Intent Recognition → Sub-Agent Selection
-                                                        ↓
-                                         Business Logic Processing
-                                                        ↓
-                                         Response Generation
-                                                        ↓
-                                         Memory Management
-                                                        ↓
-                                         Hot/Cold Data Storage
-                                                        ↓
-                                         Response to User
-`
+```mermaid
+sequenceDiagram
+    actor User as User 用户
+    participant RA as RoutingAgent
+    participant LLM as LLMService
+    participant SA as SubAgent 子智能体
+    participant Cache as RedisService
+    participant DB as MySQLService
+    participant ES as VectorSearchService
+    participant MQ as MessageQueueService
+    User->>RA: "帮我推荐一些手机"
+    RA->>RA: handle_message(message, session_id)
+    RA->>Cache: _check_cache(message, session_id)
+    Cache-->>RA: cache miss
+    RA->>Cache: _manage_memory(session_id)
+    Cache-->>RA: hot memory miss
+    RA->>DB: query_history(session_id)
+    DB-->>RA: archived data (if any)
+    RA->>LLM: chat(prompt, context)
+    LLM-->>RA: intent = "recommendation"
+    RA->>SA: route_to → RecommendationAgent
+    SA->>Cache: _check_cache + _manage_memory
+    SA->>ES: search(query, top_k)
+    ES-->>SA: [{id:1, score:0.95}, ...]
+    SA->>SA: _process_business_logic(message)
+    SA->>Cache: _update_memory(message, response)
+    SA-->>RA: AgentResponse
+    RA-->>User: "为您推荐以下商品..."
+```
+
 
 ### Hot/Cold Data Separation Strategy
 
-`
-┌────────────────────────────────────────────────────────┐
-│                    Data Lifecycle                       │
-├────────────────────────────────────────────────────────┤
-│                                                        │
-│  1. New Session → Redis Hot Data                       │
-│     • Fast access                                     │
-│     • Low latency                                     │
-│     • TTL: 3600 seconds                                │
-│                                                        │
-│  2. Session > 20 messages → MySQL Cold Data Archive   │
-│     • Long-term storage                               │
-│     • Cost-effective                                  │
-│     • Queryable history                               │
-│                                                        │
-│  3. Cache Miss → MySQL → Redis Restore                 │
-│     • Seamless user experience                        │
-│     • Automatic data recovery                         │
-│                                                        │
-└────────────────────────────────────────────────────────┘
-`
+```mermaid
+stateDiagram-v2
+    [*] --> NewSession: User Joins 用户接入
+    state Redis_Hot {
+        NewSession --> HotMemory: Load to Redis
+        HotMemory --> Active: Active Session
+        Active --> Active: Message Flow
+        Active --> ArchiveTrigger: Messages > 20
+    }
+    state MySQL_Cold {
+        ArchiveTrigger --> Archived: Archive to MySQL
+        Archived --> ColdStorage: Long-term Storage
+    }
+    state Recovery {
+        ColdStorage --> Restore: Cache Miss Trigger
+        Restore --> HotMemory: Restore to Redis
+    }
+    HotMemory --> SessionEnd: Session Timeout
+    ColdStorage --> [*]: Data Expired
+    SessionEnd --> [*]: Cleanup
+    note right of Active: TTL: 3600s, Fast Access
+    note right of ColdStorage: Persistent, Queryable
+```
+
 
 ### Component Responsibilities
 

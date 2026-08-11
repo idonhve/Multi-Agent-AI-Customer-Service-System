@@ -21,25 +21,41 @@ A sophisticated multi-agent AI customer service system demonstrating advanced so
 
 ### 🏗️ Architecture
 
-```
-┌─────────────────────────────────────────┐
-│         User Interface Layer            │
-└─────────────┬───────────────────────────┘
-              │
-┌─────────────▼───────────────────────────┐
-│      Routing Agent Layer                │
-│  (Intent Recognition & Dispatch)        │
-└─────┬──────────┬──────────┬─────────────┘
-      │          │          │
-┌─────▼─────┐ ┌─▼──────┐ ┌─▼────────────┐
-│Recommend  │ │Consult │ │Purchase      │
-│ Agent     │ │ Agent  │ │Agent         │
-└─────┬─────┘ └───┬────┘ └──────┬───────┘
-      │           │             │
-┌─────▼───────────▼─────────────▼───────┐
-│      Infrastructure Layer              │
-│  LLM | ES | Redis | MySQL | RabbitMQ  │
-└────────────────────────────────────────┘
+```mermaid
+graph TB
+    subgraph Presentation["Presentation Layer 表现层"]
+        UI["User Interface / API Gateway"]
+    end
+    subgraph Routing["Routing Layer 路由层"]
+        RA["RoutingAgent 路由智能体"]
+        I1["Intent Recognition 意图识别"]
+        I2["Request Dispatcher 请求分发"]
+    end
+    subgraph Business["Business Agent Layer 业务智能体层"]
+        REC["RecommendationAgent 推荐"]
+        CON["ConsultationAgent 咨询"]
+        PUR["PurchaseAgent 购买"]
+        ASYNC["AsyncGenerationAgent 生成"]
+    end
+    subgraph Infrastructure["Infrastructure Layer 基础设施层"]
+        LLM["LLMService 大模型"]
+        ES["VectorSearchService ES检索"]
+        REDIS["RedisService 热缓存"]
+        MYSQL["MySQLService 冷归档"]
+        MQ["MessageQueueService 消息队列"]
+    end
+    UI --> RA
+    RA --> I1 & I2
+    I2 --> REC & CON & PUR & ASYNC
+    REC --> ES & REDIS
+    CON --> LLM
+    PUR --> REDIS & MYSQL
+    ASYNC --> MQ & REDIS
+    REDIS <--> MYSQL
+    style Presentation fill:#e1f5fe,stroke:#01579b
+    style Routing fill:#fff3e0,stroke:#e65100
+    style Business fill:#e8f5e9,stroke:#1b5e20
+    style Infrastructure fill:#fce4ec,stroke:#880e4f
 ```
 
 ### 🤖 Agents
@@ -144,24 +160,41 @@ This project is licensed under the MIT License - see the [LICENSE](LICENSE) file
 
 ### 🏗️ 系统架构
 
-```
-┌─────────────────────────────────────────┐
-│         用户界面层                       │
-└─────────────┬───────────────────────────┘
-              │
-┌─────────────▼───────────────────────────┐
-│      路由智能体层                        │
-│  (意图识别 & 请求分发)                   │
-└─────┬──────────┬──────────┬─────────────┘
-      │          │          │
-┌─────▼─────┐ ┌─▼──────┐ ┌─▼────────────┐
-│推荐智能体 │ │咨询智能体│ │购买智能体    │
-└─────┬─────┘ └───┬────┘ └──────┬───────┘
-      │           │             │
-┌─────▼───────────▼─────────────▼───────┐
-│      基础设施层                        │
-│  LLM | ES | Redis | MySQL | RabbitMQ  │
-└────────────────────────────────────────┘
+```mermaid
+graph TB
+    subgraph Presentation["表现层 Presentation Layer"]
+        UI["用户界面 / API网关"]
+    end
+    subgraph Routing["路由层 Routing Layer"]
+        RA["RoutingAgent 路由智能体"]
+        I1["意图识别"]
+        I2["请求分发"]
+    end
+    subgraph Business["业务智能体层 Business Layer"]
+        REC["推荐智能体 RecommendationAgent"]
+        CON["咨询智能体 ConsultationAgent"]
+        PUR["购买智能体 PurchaseAgent"]
+        ASYNC["异步生成智能体 AsyncGenerationAgent"]
+    end
+    subgraph Infrastructure["基础设施层 Infrastructure Layer"]
+        LLM["大模型服务 LLMService"]
+        ES["ES向量检索 VectorSearch"]
+        REDIS["热数据缓存 Redis"]
+        MYSQL["冷数据归档 MySQL"]
+        MQ["消息队列 RabbitMQ"]
+    end
+    UI --> RA
+    RA --> I1 & I2
+    I2 --> REC & CON & PUR & ASYNC
+    REC --> ES & REDIS
+    CON --> LLM
+    PUR --> REDIS & MYSQL
+    ASYNC --> MQ & REDIS
+    REDIS <--> MYSQL
+    style Presentation fill:#e1f5fe,stroke:#01579b
+    style Routing fill:#fff3e0,stroke:#e65100
+    style Business fill:#e8f5e9,stroke:#1b5e20
+    style Infrastructure fill:#fce4ec,stroke:#880e4f
 ```
 
 ### 🤖 智能体系统
