@@ -1,141 +1,58 @@
-<mxfile host="app.diagrams.net" modified="2026-08-11T00:00:00.000Z" version="24.0.0" type="device">
-  <diagram name="Multi-Agent AI System Architecture" id="arch-main">
-    <mxGraphModel dx="1434" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1300" pageHeight="950" background="#ffffff">
+<?xml version="1.0" encoding="UTF-8"?>
+<mxfile host="app.diagrams.net" modified="2026-08-11T00:00:00.000Z" agent="openai/codex" version="24.0.0">
+  <diagram id="architecture" name="Multi-Agent AI System Architecture">
+    <mxGraphModel dx="1200" dy="1000" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1200" pageHeight="1000" math="0" shadow="0">
       <root>
         <mxCell id="0" />
         <mxCell id="1" parent="0" />
-
-        <!-- TITLE -->
-        <mxCell id="t1" value="&lt;b&gt;&lt;font size=&quot;18&quot; color=&quot;#1a1a2e&quot;&gt;Multi-Agent AI Customer Service System&lt;/font&gt;&lt;/b&gt;&lt;br&gt;&lt;font size=&quot;12&quot; color=&quot;#666&quot;&gt;多智能体分层路由 AI 客服系统 — 架构全景图&lt;/font&gt;" style="text;html=1;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fillColor=none;strokeColor=none;" vertex="1" parent="1">
-          <mxGeometry x="300" y="10" width="700" height="50" as="geometry" />
-        </mxCell>
-
-                <mxCell id="bg-pres" value="" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E3F2FD;strokeColor=#1565C0;strokeWidth=2;dashed=1;opacity=25;" vertex="1" parent="1">
-          <mxGeometry x="130" y="60" width="1040" height="80" as="geometry" />
-        </mxCell>
-        <mxCell id="bg-pres-lbl" value="&lt;b&gt;&lt;font color=&quot;#1565C0&quot;&gt;🎯 Presentation Layer 表现层&lt;/font&gt;&lt;/b&gt;" style="text;html=1;align=left;verticalAlign=top;whiteSpace=wrap;rounded=0;fillColor=none;strokeColor=none;fontSize=11;" vertex="1" parent="1">
-          <mxGeometry x="140" y="63" width="300" height="20" as="geometry" />
-        </mxCell>
-        <mxCell id="bg-route" value="" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFF3E0;strokeColor=#E65100;strokeWidth=2;dashed=1;opacity=25;" vertex="1" parent="1">
-          <mxGeometry x="130" y="170" width="1040" height="140" as="geometry" />
-        </mxCell>
-        <mxCell id="bg-route-lbl" value="&lt;b&gt;&lt;font color=&quot;#E65100&quot;&gt;🧭 Routing Layer 路由层&lt;/font&gt;&lt;/b&gt;" style="text;html=1;align=left;verticalAlign=top;whiteSpace=wrap;rounded=0;fillColor=none;strokeColor=none;fontSize=11;" vertex="1" parent="1">
-          <mxGeometry x="140" y="173" width="300" height="20" as="geometry" />
-        </mxCell>
-        <mxCell id="bg-biz" value="" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E8F5E9;strokeColor=#2E7D32;strokeWidth=2;dashed=1;opacity=25;" vertex="1" parent="1">
-          <mxGeometry x="130" y="340" width="1040" height="170" as="geometry" />
-        </mxCell>
-        <mxCell id="bg-biz-lbl" value="&lt;b&gt;&lt;font color=&quot;#2E7D32&quot;&gt;🤖 Business Agent Layer 业务智能体层&lt;/font&gt;&lt;/b&gt;" style="text;html=1;align=left;verticalAlign=top;whiteSpace=wrap;rounded=0;fillColor=none;strokeColor=none;fontSize=11;" vertex="1" parent="1">
-          <mxGeometry x="140" y="343" width="300" height="20" as="geometry" />
-        </mxCell>
-        <mxCell id="bg-infra" value="" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FCE4EC;strokeColor=#C62828;strokeWidth=2;dashed=1;opacity=25;" vertex="1" parent="1">
-          <mxGeometry x="130" y="540" width="1040" height="200" as="geometry" />
-        </mxCell>
-        <mxCell id="bg-infra-lbl" value="&lt;b&gt;&lt;font color=&quot;#C62828&quot;&gt;⚙️ Infrastructure Layer 基础设施层&lt;/font&gt;&lt;/b&gt;" style="text;html=1;align=left;verticalAlign=top;whiteSpace=wrap;rounded=0;fillColor=none;strokeColor=none;fontSize=11;" vertex="1" parent="1">
-          <mxGeometry x="140" y="543" width="300" height="20" as="geometry" />
-        </mxCell>
-        <mxCell id="ui-node" value="&lt;b&gt;User Interface&lt;/b&gt;&lt;br&gt;API Gateway / Web App" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#BBDEFB;strokeColor=#1565C0;fontSize=11;fontColor=#0D47A1;arcSize=15;" vertex="1" parent="1">
-          <mxGeometry x="490" y="75" width="320" height="50" as="geometry" />
-        </mxCell>
-        <mxCell id="arrow-ui-route" value="" style="endArrow=block;html=1;strokeColor=#555;strokeWidth=2;endFill=1;endSize=8;" edge="1" parent="1" source="ui-node">
-          <mxGeometry width="50" height="50" relative="1" as="geometry">
-            <mxPoint x="650" y="140" as="sourcePoint" />
-            <mxPoint x="650" y="195" as="targetPoint" />
-          </mxGeometry>
-        </mxCell>
-        <mxCell id="ra-node" value="&lt;b&gt;RoutingAgent&lt;/b&gt;&lt;br&gt;路由智能体" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFE0B2;strokeColor=#E65100;fontSize=12;fontColor=#BF360C;arcSize=15;fontStyle=1;" vertex="1" parent="1">
-          <mxGeometry x="500" y="195" width="180" height="55" as="geometry" />
-        </mxCell>
-        <mxCell id="ra-intent" value="Intent Recognition&lt;br&gt;意图识别 (LLM)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFF8E1;strokeColor=#F57F17;fontSize=10;arcSize=10;" vertex="1" parent="1">
-          <mxGeometry x="190" y="245" width="160" height="45" as="geometry" />
-        </mxCell>
-        <mxCell id="ra-dispatch" value="Request Dispatcher&lt;br&gt;请求分发" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFF8E1;strokeColor=#F57F17;fontSize=10;arcSize=10;" vertex="1" parent="1">
-          <mxGeometry x="510" y="245" width="160" height="45" as="geometry" />
-        </mxCell>
-        <mxCell id="ra-lb" value="Load Balancer&lt;br&gt;负载均衡" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFF8E1;strokeColor=#F57F17;fontSize=10;arcSize=10;" vertex="1" parent="1">
-          <mxGeometry x="830" y="245" width="160" height="45" as="geometry" />
-        </mxCell>
-        <mxCell id="ra-a1" value="" style="endArrow=classic;html=1;strokeColor=#F57F17;strokeWidth=1;" edge="1" parent="1" source="ra-node" target="ra-intent" />
-        <mxCell id="ra-a2" value="" style="endArrow=classic;html=1;strokeColor=#F57F17;strokeWidth=1;" edge="1" parent="1" source="ra-node" target="ra-dispatch" />
-        <mxCell id="ra-a3" value="" style="endArrow=classic;html=1;strokeColor=#F57F17;strokeWidth=1;" edge="1" parent="1" source="ra-node" target="ra-lb" />
-        <mxCell id="ba-rec" value="&lt;b&gt;RecommendationAgent&lt;/b&gt;&lt;br&gt;推荐智能体&lt;br&gt;&lt;font size=&quot;9&quot; color=&quot;#888&quot;&gt;VectorSearch&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#BBDEFB;strokeColor=#1565C0;fontSize=10;arcSize=12;" vertex="1" parent="1">
-          <mxGeometry x="155" y="360" width="210" height="80" as="geometry" />
-        </mxCell>
-        <mxCell id="ba-con" value="&lt;b&gt;ConsultationAgent&lt;/b&gt;&lt;br&gt;咨询智能体&lt;br&gt;&lt;font size=&quot;9&quot; color=&quot;#888&quot;&gt;LLM Q&A&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#C8E6C9;strokeColor=#2E7D32;fontSize=10;arcSize=12;" vertex="1" parent="1">
-          <mxGeometry x="395" y="360" width="210" height="80" as="geometry" />
-        </mxCell>
-        <mxCell id="ba-pur" value="&lt;b&gt;PurchaseAgent&lt;/b&gt;&lt;br&gt;购买智能体&lt;br&gt;&lt;font size=&quot;9&quot; color=&quot;#888&quot;&gt;Order Mgmt&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFCCBC;strokeColor=#BF360C;fontSize=10;arcSize=12;" vertex="1" parent="1">
-          <mxGeometry x="635" y="360" width="210" height="80" as="geometry" />
-        </mxCell>
-        <mxCell id="ba-async" value="&lt;b&gt;AsyncGenerationAgent&lt;/b&gt;&lt;br&gt;异步生成智能体&lt;br&gt;&lt;font size=&quot;9&quot; color=&quot;#888&quot;&gt;RabbitMQ&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E1BEE7;strokeColor=#6A1B9A;fontSize=10;arcSize=12;" vertex="1" parent="1">
-          <mxGeometry x="875" y="360" width="210" height="80" as="geometry" />
-        </mxCell>
-        <mxCell id="r2ba-rec" value="" style="endArrow=classic;html=1;strokeColor=#888;strokeWidth=1.5;dashed=1;" edge="1" parent="1">
-          <mxGeometry width="50" height="50" relative="1" as="geometry">
-            <mxPoint x="650" y="310" as="sourcePoint" />
-            <mxPoint x="260" y="360" as="targetPoint" />
-          </mxGeometry>
-        </mxCell>
-        <mxCell id="r2ba-con" value="" style="endArrow=classic;html=1;strokeColor=#888;strokeWidth=1.5;dashed=1;" edge="1" parent="1">
-          <mxGeometry width="50" height="50" relative="1" as="geometry">
-            <mxPoint x="650" y="310" as="sourcePoint" />
-            <mxPoint x="500" y="360" as="targetPoint" />
-          </mxGeometry>
-        </mxCell>
-        <mxCell id="r2ba-pur" value="" style="endArrow=classic;html=1;strokeColor=#888;strokeWidth=1.5;dashed=1;" edge="1" parent="1">
-          <mxGeometry width="50" height="50" relative="1" as="geometry">
-            <mxPoint x="650" y="310" as="sourcePoint" />
-            <mxPoint x="740" y="360" as="targetPoint" />
-          </mxGeometry>
-        </mxCell>
-        <mxCell id="r2ba-async" value="" style="endArrow=classic;html=1;strokeColor=#888;strokeWidth=1.5;dashed=1;" edge="1" parent="1">
-          <mxGeometry width="50" height="50" relative="1" as="geometry">
-            <mxPoint x="650" y="310" as="sourcePoint" />
-            <mxPoint x="980" y="360" as="targetPoint" />
-          </mxGeometry>
-        </mxCell>
-        <mxCell id="i-llm" value="&lt;b&gt;LLM Service&lt;/b&gt;&lt;br&gt;大模型服务" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFCDD2;strokeColor=#C62828;fontSize=10;arcSize=12;" vertex="1" parent="1">
-          <mxGeometry x="155" y="570" width="180" height="50" as="geometry" />
-        </mxCell>
-        <mxCell id="i-es" value="&lt;b&gt;VectorSearch&lt;/b&gt;&lt;br&gt;ES 向量检索" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFCDD2;strokeColor=#C62828;fontSize=10;arcSize=12;" vertex="1" parent="1">
-          <mxGeometry x="375" y="570" width="180" height="50" as="geometry" />
-        </mxCell>
-        <mxCell id="i-redis" value="&lt;b&gt;Redis Cache&lt;/b&gt;&lt;br&gt;热数据缓存" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFCDD2;strokeColor=#C62828;fontSize=10;arcSize=12;" vertex="1" parent="1">
-          <mxGeometry x="595" y="570" width="180" height="50" as="geometry" />
-        </mxCell>
-        <mxCell id="i-mysql" value="&lt;b&gt;MySQL Archive&lt;/b&gt;&lt;br&gt;冷数据归档" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFCDD2;strokeColor=#C62828;fontSize=10;arcSize=12;" vertex="1" parent="1">
-          <mxGeometry x="815" y="570" width="180" height="50" as="geometry" />
-        </mxCell>
-        <mxCell id="i-mq" value="&lt;b&gt;MessageQueue&lt;/b&gt;&lt;br&gt;RabbitMQ" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFCDD2;strokeColor=#C62828;fontSize=10;arcSize=12;" vertex="1" parent="1">
-          <mxGeometry x="375" y="650" width="180" height="50" as="geometry" />
-        </mxCell>
-        <mxCell id="i-xxl" value="&lt;b&gt;XXL-Job&lt;/b&gt;&lt;br&gt;定时任务调度" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFCDD2;strokeColor=#C62828;fontSize=10;arcSize=12;dashed=1;" vertex="1" parent="1">
-          <mxGeometry x="595" y="650" width="180" height="50" as="geometry" />
-        </mxCell>
-        <mxCell id="redis-mysql" value="&lt;font size=&quot;8&quot;&gt;Hot/Cold Sync&lt;/font&gt;" style="endArrow=classic;startArrow=classic;html=1;strokeColor=#C62828;strokeWidth=2;dashed=1;fontSize=8;fontColor=#C62828;" edge="1" parent="1" source="i-redis" target="i-mysql" />
-        <mxCell id="xxl-mysql" value="" style="endArrow=classic;html=1;strokeColor=#C62828;strokeWidth=1;dashed=1;" edge="1" parent="1" source="i-xxl" target="i-mysql" />
-        <mxCell id="ba-rec-to-es" value="" style="endArrow=classic;html=1;strokeColor=#1565C0;strokeWidth=1;dashed=1;" edge="1" parent="1" source="ba-rec" target="i-es" />
-        <mxCell id="ba-rec-to-redis" value="" style="endArrow=classic;html=1;strokeColor=#1565C0;strokeWidth=1;dashed=1;" edge="1" parent="1" source="ba-rec" target="i-redis" />
-        <mxCell id="ba-con-to-llm" value="" style="endArrow=classic;html=1;strokeColor=#2E7D32;strokeWidth=1;dashed=1;" edge="1" parent="1" source="ba-con" target="i-llm" />
-        <mxCell id="ba-pur-to-redis" value="" style="endArrow=classic;html=1;strokeColor=#BF360C;strokeWidth=1;dashed=1;" edge="1" parent="1" source="ba-pur" target="i-redis" />
-        <mxCell id="ba-pur-to-mysql" value="" style="endArrow=classic;html=1;strokeColor=#BF360C;strokeWidth=1;dashed=1;" edge="1" parent="1" source="ba-pur" target="i-mysql" />
-        <mxCell id="ba-async-to-mq" value="" style="endArrow=classic;html=1;strokeColor=#6A1B9A;strokeWidth=1;dashed=1;" edge="1" parent="1" source="ba-async" target="i-mq" />
-        <mxCell id="ba-async-to-redis" value="" style="endArrow=classic;html=1;strokeColor=#6A1B9A;strokeWidth=1;dashed=1;" edge="1" parent="1" source="ba-async" target="i-redis" />
-        <mxCell id="legend-bg" value="" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FAFAFA;strokeColor=#BDBDBD;strokeWidth=1;" vertex="1" parent="1">
-          <mxGeometry x="130" y="740" width="1040" height="80" as="geometry" />
-        </mxCell>
-        <mxCell id="legend-t" value="&lt;b&gt;Legend 图例&lt;/b&gt;" style="text;html=1;align=left;verticalAlign=top;fillColor=none;strokeColor=none;fontSize=11;" vertex="1" parent="1">
-          <mxGeometry x="145" y="743" width="100" height="18" as="geometry" />
-        </mxCell>
-        <mxCell id="leg1" value="&#9679; &lt;b&gt;Design Patterns:&lt;/b&gt; Template Method | Dependency Injection | Strategy | Factory" style="text;html=1;align=left;verticalAlign=middle;fillColor=none;strokeColor=none;fontSize=9;fontColor=#555;" vertex="1" parent="1">
-          <mxGeometry x="160" y="762" width="480" height="16" as="geometry" />
-        </mxCell>
-        <mxCell id="leg2" value="&#9679; &lt;b&gt;Data Strategy:&lt;/b&gt; Hot Data (Redis, TTL 3600s) &#8596; Cold Data (MySQL, Persistent Archive)" style="text;html=1;align=left;verticalAlign=middle;fillColor=none;strokeColor=none;fontSize=9;fontColor=#555;" vertex="1" parent="1">
-          <mxGeometry x="160" y="780" width="580" height="16" as="geometry" />
-        </mxCell>
-        <mxCell id="leg3" value="&#9679; &lt;b&gt;5 Agents:&lt;/b&gt; Routing | Recommendation | Consultation | Purchase | AsyncGeneration" style="text;html=1;align=left;verticalAlign=middle;fillColor=none;strokeColor=none;fontSize=9;fontColor=#555;" vertex="1" parent="1">
-          <mxGeometry x="160" y="798" width="580" height="16" as="geometry" />
-        </mxCell>
+        <mxCell id="3" value="Presentation Layer  |  表示层" style="swimlane;whiteSpace=wrap;html=1;startSize=30;fillColor=#E1F5FE;strokeColor=#01579B;fontSize=14;fontStyle=1;swimlaneFillColor=#E1F5FE;rounded=1;arcSize=10;labelBackgroundColor=none;" vertex="1" parent="1"><mxGeometry x="40" y="20" width="920" height="125" as="geometry" /></mxCell>
+        <mxCell id="4" value="User Interface / API Gateway" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E1F5FE;strokeColor=#01579B;fontSize=12;fontStyle=1;" vertex="1" parent="1"><mxGeometry x="350" y="65" width="220" height="55" as="geometry" /></mxCell>
+        <mxCell id="5" value="Routing Layer  |  路由层" style="swimlane;whiteSpace=wrap;html=1;startSize=30;fillColor=#FFF3E0;strokeColor=#E65100;fontSize=14;fontStyle=1;swimlaneFillColor=#FFF3E0;rounded=1;arcSize=10;labelBackgroundColor=none;" vertex="1" parent="1"><mxGeometry x="40" y="170" width="920" height="145" as="geometry" /></mxCell>
+        <mxCell id="6" value="RoutingAgent
+路由智能体" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFF3E0;strokeColor=#E65100;fontSize=12;fontStyle=1;" vertex="1" parent="1"><mxGeometry x="70" y="220" width="160" height="60" as="geometry" /></mxCell>
+        <mxCell id="7" value="Intent Recognition
+意图识别 (LLM)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFF3E0;strokeColor=#E65100;fontSize=12;" vertex="1" parent="1"><mxGeometry x="320" y="220" width="180" height="60" as="geometry" /></mxCell>
+        <mxCell id="8" value="Request Dispatcher
+请求分发" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFF3E0;strokeColor=#E65100;fontSize=12;" vertex="1" parent="1"><mxGeometry x="600" y="220" width="180" height="60" as="geometry" /></mxCell>
+        <mxCell id="9" value="Business Agent Layer  |  业务智能体层" style="swimlane;whiteSpace=wrap;html=1;startSize=30;fillColor=#E8F5E9;strokeColor=#1B5E20;fontSize=14;fontStyle=1;swimlaneFillColor=#E8F5E9;rounded=1;arcSize=10;labelBackgroundColor=none;" vertex="1" parent="1"><mxGeometry x="40" y="340" width="920" height="170" as="geometry" /></mxCell>
+        <mxCell id="10" value="RecommendationAgent
+推荐智能体" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E8F5E9;strokeColor=#1B5E20;fontSize=12;" vertex="1" parent="1"><mxGeometry x="70" y="385" width="190" height="65" as="geometry" /></mxCell>
+        <mxCell id="11" value="ConsultationAgent
+咨询智能体" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E8F5E9;strokeColor=#1B5E20;fontSize=12;" vertex="1" parent="1"><mxGeometry x="290" y="385" width="190" height="65" as="geometry" /></mxCell>
+        <mxCell id="12" value="PurchaseAgent
+购买智能体" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E8F5E9;strokeColor=#1B5E20;fontSize=12;" vertex="1" parent="1"><mxGeometry x="510" y="385" width="190" height="65" as="geometry" /></mxCell>
+        <mxCell id="13" value="AsyncGenerationAgent
+异步生成智能体" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E8F5E9;strokeColor=#1B5E20;fontSize=12;" vertex="1" parent="1"><mxGeometry x="730" y="385" width="190" height="65" as="geometry" /></mxCell>
+        <mxCell id="14" value="Infrastructure Layer  |  基础设施层" style="swimlane;whiteSpace=wrap;html=1;startSize=30;fillColor=#FCE4EC;strokeColor=#880E4F;fontSize=14;fontStyle=1;swimlaneFillColor=#FCE4EC;rounded=1;arcSize=10;labelBackgroundColor=none;" vertex="1" parent="1"><mxGeometry x="40" y="520" width="920" height="185" as="geometry" /></mxCell>
+        <mxCell id="15" value="LLMService
+大模型服务" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F8BBD0;strokeColor=#880E4F;fontSize=12;" vertex="1" parent="1"><mxGeometry x="60" y="565" width="162" height="65" as="geometry" /></mxCell>
+        <mxCell id="16" value="VectorSearchService
+ES向量检索" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F8BBD0;strokeColor=#880E4F;fontSize=12;" vertex="1" parent="1"><mxGeometry x="238" y="565" width="162" height="65" as="geometry" /></mxCell>
+        <mxCell id="17" value="RedisService
+热数据缓存" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F8BBD0;strokeColor=#880E4F;fontSize=12;" vertex="1" parent="1"><mxGeometry x="416" y="565" width="162" height="65" as="geometry" /></mxCell>
+        <mxCell id="18" value="MySQLService
+冷数据归档" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F8BBD0;strokeColor=#880E4F;fontSize=12;" vertex="1" parent="1"><mxGeometry x="594" y="565" width="162" height="65" as="geometry" /></mxCell>
+        <mxCell id="19" value="MessageQueueService
+RabbitMQ" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F8BBD0;strokeColor=#880E4F;fontSize=12;" vertex="1" parent="1"><mxGeometry x="772" y="565" width="162" height="65" as="geometry" /></mxCell>
+        <mxCell id="20" value="Data Flow & Orchestration  |  数据流与编排" style="swimlane;whiteSpace=wrap;html=1;startSize=30;fillColor=#E0F7FA;strokeColor=#006064;fontSize=14;fontStyle=1;swimlaneFillColor=#E0F7FA;rounded=1;arcSize=10;labelBackgroundColor=none;" vertex="1" parent="1"><mxGeometry x="40" y="730" width="920" height="125" as="geometry" /></mxCell>
+        <mxCell id="21" value="XXLJobAdmin  |  Cron Task Scheduler 定时任务调度" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E0F7FA;strokeColor=#006064;fontSize=12;fontStyle=1;" vertex="1" parent="1"><mxGeometry x="310" y="775" width="280" height="55" as="geometry" /></mxCell>
+        <mxCell id="22" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#01579B;endArrow=classic;endFill=1;endSize=8;" edge="1" parent="1" source="4" target="6"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="23" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#E65100;endArrow=classic;endFill=1;endSize=8;" edge="1" parent="1" source="6" target="7"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="24" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#E65100;endArrow=classic;endFill=1;endSize=8;" edge="1" parent="1" source="7" target="8"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="25" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#1B5E20;endArrow=classic;endFill=1;endSize=8;" edge="1" parent="1" source="8" target="10"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="26" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#1B5E20;endArrow=classic;endFill=1;endSize=8;" edge="1" parent="1" source="8" target="11"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="27" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#1B5E20;endArrow=classic;endFill=1;endSize=8;" edge="1" parent="1" source="8" target="12"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="28" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#1B5E20;endArrow=classic;endFill=1;endSize=8;" edge="1" parent="1" source="8" target="13"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="29" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#880E4F;endArrow=classic;endFill=1;endSize=8;" edge="1" parent="1" source="10" target="16"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="30" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#880E4F;endArrow=classic;endFill=1;endSize=8;" edge="1" parent="1" source="11" target="15"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="31" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#880E4F;endArrow=classic;endFill=1;endSize=8;" edge="1" parent="1" source="12" target="18"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="32" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#880E4F;endArrow=classic;endFill=1;endSize=8;" edge="1" parent="1" source="13" target="19"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="33" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#880E4F;endArrow=classic;endFill=1;endSize=8;" edge="1" parent="1" source="10" target="17"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="34" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#880E4F;endArrow=classic;endFill=1;endSize=8;" edge="1" parent="1" source="12" target="17"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="35" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#880E4F;endArrow=classic;endFill=1;endSize=8;" edge="1" parent="1" source="13" target="17"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="36" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#006064;startArrow=classic;startFill=1;endArrow=classic;endFill=1;dashed=1;startSize=6;endSize=6;" edge="1" parent="1" source="17" target="18"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="37" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#006064;endArrow=classic;endFill=1;endSize=8;dashed=1;" edge="1" parent="1" source="21" target="17"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="38" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#006064;endArrow=classic;endFill=1;endSize=8;dashed=1;" edge="1" parent="1" source="21" target="18"><mxGeometry relative="1" as="geometry" /></mxCell>
       </root>
     </mxGraphModel>
   </diagram>
